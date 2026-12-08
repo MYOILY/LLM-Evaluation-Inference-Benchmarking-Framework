@@ -1,0 +1,9 @@
+services:
+  llmeval:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LLMEVAL_DATA: /app/data
+    volumes:
+      - ./data/runs:/app/data/runs

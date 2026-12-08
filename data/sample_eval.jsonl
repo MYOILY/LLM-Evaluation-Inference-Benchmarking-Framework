@@ -1,0 +1,8 @@
+{"id": "capital-france", "prompt": "What is the capital of France?", "expected": "Paris"}
+{"id": "capital-japan", "prompt": "What is the capital of Japan?", "expected": "Tokyo"}
+{"id": "sum", "prompt": "What is 2 + 2?", "expected": "4"}
+{"id": "planet", "prompt": "Which planet is known as the Red Planet?", "expected": "Mars"}
+{"id": "water", "prompt": "What is the chemical symbol for water?", "expected": "H2O"}
+{"id": "author", "prompt": "Who wrote Romeo and Juliet?", "expected": "William Shakespeare"}
+{"id": "ocean", "prompt": "What is the largest ocean on Earth?", "expected": "Pacific"}
+{"id": "lang", "prompt": "What programming language is this framework written in?", "expected": "Python"}

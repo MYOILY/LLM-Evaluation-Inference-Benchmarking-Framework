@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLMEVAL</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1 class="mark">LLM<span>EVAL</span></h1>
+        <p>Measure a local model on answer quality, latency, token throughput, and memory.</p>
+      </div>
+      <div class="system" id="system">system …</div>
+    </header>
+
+    <section class="panel controls">
+      <form id="bench-form">
+        <div class="field">
+          <label for="model">Model</label>
+          <div class="row">
+            <select id="model" name="model"></select>
+            <button type="submit" id="run">Run benchmark</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="max-tokens">Max tokens</label>
+            <input id="max-tokens" name="max_tokens" type="number" min="1" max="2048" value="32">
+          </div>
+          <div class="field" style="flex:1">
+            <label for="temperature">Temperature</label>
+            <input id="temperature" name="temperature" type="number" min="0" max="2" step="0.1" value="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="items">Evaluation items</label>
+          <textarea id="items" spellcheck="false"></textarea>
+        </div>
+        <p class="status" id="status"></p>
+      </form>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="reg-name">Register a local server</label>
+          <input id="reg-name" name="name" placeholder="name, e.g. ollama-llama" required>
+        </div>
+        <div class="field">
+          <label for="base-url">Base URL</label>
+          <input id="base-url" name="base_url" value="http://127.0.0.1:11434" required>
+        </div>
+        <div class="field">
+          <label for="model-id">Model id</label>
+          <input id="model-id" name="model_id" placeholder="llama3.2" required>
+        </div>
+        <button class="secondary" type="submit">Add endpoint</button>
+        <p class="hint">Ollama, vLLM, llama.cpp, and LM Studio all speak this API. The built-in mock model needs no server.</p>
+        <p class="status" id="reg-status"></p>
+      </form>
+    </section>
+
+    <section class="cards" id="cards"></section>
+
+    <section>
+      <div class="section-title">
+        <h2>Latency by item</h2>
+        <span class="hint" id="latency-hint">End-to-end time, scaled to the slowest item.</span>
+      </div>
+      <div class="panel" id="bars"><p class="empty">Run the sample set to plot latency.</p></div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Item results</h2>
+        <span class="hint" id="score-hint"></span>
+      </div>
+      <div class="panel" style="overflow:auto" id="table-wrap">
+        <p class="empty">Answer quality shows up here after a run.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Saved runs</h2>
+      </div>
+      <div class="runs" id="runs"></div>
+    </section>
+
+    <details>
+      <summary>What the numbers mean</summary>
+      <p>Normalized match ignores case and punctuation. Contains checks that the expected answer appears in the output. Token F1 scores overlap of whitespace tokens. TTFT is time until the first text chunk. p50 and p95 are interpolated percentiles of end-to-end latency. Output tokens/s is completion tokens divided by the wall clock of this sequential run, so it is single-stream throughput. Token counts from the mock model are estimates; a local server that reports usage is marked as measured.</p>
+    </details>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
